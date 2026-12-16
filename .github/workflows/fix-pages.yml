@@ -1,0 +1,18 @@
+name: 整理页面图
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 把根目录的 jpg 移进 data/页面
+        run: |
+          mkdir -p "data/页面"
+          if ls *.jpg >/dev/null 2>&1; then mv -f *.jpg "data/页面/"; fi
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "把页面图移动到 data/页面" || echo "没有需要移动的文件"
+          git push
